@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "br-automation-st",
+  "version": "1.1.0",
+  "description": "Structured Text (ST) programming, Function Block library design, Automation Studio modular architecture, and code review skillset based on B&R and PLCopen guidelines.",
+  "author": {
+    "name": "Seunghwa Hyun"
+  },
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "B&R Automation ST",
+        "shortDescription": "B&R & PLCopen ST skillset",
+        "longDescription": "IEC 61131-3 Structured Text (ST) coding, PLCopen-compliant B&R Function Block library design, Automation Studio modular architecture, and code review skills with B&R guideline precedence.",
+        "developerName": "Seunghwa Hyun",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ]
+      }
+    }
+  }
+}
