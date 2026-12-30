@@ -1,4 +1,4 @@
-# B&R Automation ST Plugin (Multi-LLM Distribution)
+# B&R ST Plugin (Multi-LLM Distribution)
 
 A shareable **IEC 61131-3 Structured Text (ST)** engineering skillset for **B&R Automation Studio**, built on **PLCopen** foundations with **B&R Coding, Library Design, and Application Design guidelines** taking strict precedence.
 
@@ -7,7 +7,7 @@ Packaged for **Antigravity**, **Claude Code**, and **OpenAI Codex**.
 ## Directory Structure
 
 ```text
-B&R Automation ST plugin/
+BR-ST-Plugin/
 ├── Antigravity/
 │   └── br-automation-st/    # plugin.json + rules/AGENTS.md + assets/logo.png + skills/
 ├── Claude code/
@@ -53,3 +53,7 @@ cp -R "./Codex/br-automation-st/skills/"* ~/.agents/skills/
 
 ---
 Developer: **Seunghwa Hyun**
+
+## License
+
+MIT License. See [LICENSE](./LICENSE).
