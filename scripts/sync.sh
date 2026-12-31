@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Synchronizes or verifies shared plugin assets from src/ to Antigravity, Claude code, and Codex targets.
+# Compatible with Linux (GNU) and macOS (Bash 3.2 + BSD utilities).
 # Usage:
 #   ./scripts/sync.sh          # Sync src/ -> all 3 tool directories
 #   ./scripts/sync.sh --check  # Verify all 3 tool directories match src/ and share the same manifest version
@@ -54,9 +55,14 @@ extract_version() {
   sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "${manifest}" | head -n 1
 }
 
-if [[ "${CHECK_MODE}" == "true" ]]; then
-  errors=()
+error_count=0
+error_lines=""
+add_error() {
+  error_count=$((error_count + 1))
+  error_lines="${error_lines}  - $1"$'\n'
+}
 
+if [[ "${CHECK_MODE}" == "true" ]]; then
   for i in "${!TARGET_NAMES[@]}"; do
     name="${TARGET_NAMES[$i]}"
     dst_skills="${TARGET_SKILLS[$i]}"
@@ -65,17 +71,17 @@ if [[ "${CHECK_MODE}" == "true" ]]; then
 
     # Check rules
     if [[ ! -f "${dst_rules}" ]]; then
-      errors+=("MISSING: ${name} rules (${dst_rules})")
+      add_error "MISSING: ${name} rules (${dst_rules})"
     elif ! cmp -s "${SRC_RULES}" "${dst_rules}"; then
-      errors+=("DIFF:    ${name} rules ($(basename "${dst_rules}"))")
+      add_error "DIFF:    ${name} rules ($(basename "${dst_rules}"))"
     fi
 
     # Check logo
     if [[ -n "${dst_logo}" ]]; then
       if [[ ! -f "${dst_logo}" ]]; then
-        errors+=("MISSING: ${name} logo (assets/logo.png)")
+        add_error "MISSING: ${name} logo (assets/logo.png)"
       elif ! cmp -s "${SRC_LOGO}" "${dst_logo}"; then
-        errors+=("DIFF:    ${name} logo (assets/logo.png)")
+        add_error "DIFF:    ${name} logo (assets/logo.png)"
       fi
     fi
 
@@ -84,35 +90,35 @@ if [[ "${CHECK_MODE}" == "true" ]]; then
       rel="${src_file#${SRC_SKILLS}/}"
       dst_file="${dst_skills}/${rel}"
       if [[ ! -f "${dst_file}" ]]; then
-        errors+=("MISSING: ${name} skills/${rel}")
+        add_error "MISSING: ${name} skills/${rel}"
       elif ! cmp -s "${src_file}" "${dst_file}"; then
-        errors+=("DIFF:    ${name} skills/${rel}")
+        add_error "DIFF:    ${name} skills/${rel}"
       fi
-    done < <(find "${SRC_SKILLS}" -type f -print0 | sort -z)
+    done < <(find "${SRC_SKILLS}" -type f -print0)
 
     # Check extra files in target skills
     if [[ -d "${dst_skills}" ]]; then
       while IFS= read -r -d '' dst_file; do
         rel="${dst_file#${dst_skills}/}"
         if [[ ! -f "${SRC_SKILLS}/${rel}" ]]; then
-          errors+=("EXTRA:   ${name} skills/${rel} (not in src/skills)")
+          add_error "EXTRA:   ${name} skills/${rel} (not in src/skills)"
         fi
-      done < <(find "${dst_skills}" -type f -print0 | sort -z)
+      done < <(find "${dst_skills}" -type f -print0)
     fi
   done
 
   # Check manifest versions match
   expected_version=""
-  version_summary=()
+  version_summary=""
   version_mismatch=false
   for i in "${!TARGET_NAMES[@]}"; do
     name="${TARGET_NAMES[$i]}"
     manifest="${TARGET_MANIFESTS[$i]}"
     if [[ ! -f "${manifest}" ]]; then
-      errors+=("MISSING: ${name} manifest (${manifest})")
+      add_error "MISSING: ${name} manifest (${manifest})"
     else
       ver="$(extract_version "${manifest}")"
-      version_summary+=("${name}=${ver}")
+      version_summary="${version_summary}${name}=${ver} "
       if [[ -z "${expected_version}" ]]; then
         expected_version="${ver}"
       elif [[ "${ver}" != "${expected_version}" ]]; then
@@ -122,14 +128,12 @@ if [[ "${CHECK_MODE}" == "true" ]]; then
   done
 
   if [[ "${version_mismatch}" == "true" ]]; then
-    errors+=("VERSION MISMATCH across plugin.json manifests: ${version_summary[*]}")
+    add_error "VERSION MISMATCH across plugin.json manifests: ${version_summary}"
   fi
 
-  if (( ${#errors[@]} > 0 )); then
-    echo "Sync verification FAILED (${#errors[@]} issue(s)):" >&2
-    for err in "${errors[@]}"; do
-      echo "  - ${err}" >&2
-    done
+  if (( error_count > 0 )); then
+    echo "Sync verification FAILED (${error_count} issue(s)):" >&2
+    printf '%s' "${error_lines}" >&2
     echo "Run './scripts/sync.sh' to synchronize targets from src/." >&2
     exit 1
   fi

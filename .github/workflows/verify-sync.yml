@@ -6,11 +6,27 @@ on:
   pull_request:
 
 jobs:
-  verify-sync:
-    runs-on: ubuntu-latest
+  verify-unix:
+    name: Verify sync.sh (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest ]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Verify Antigravity, Claude code, and Codex match src/
         run: bash ./scripts/sync.sh --check
+
+  verify-windows:
+    name: Verify sync.ps1 (windows-latest)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Antigravity, Claude code, and Codex match src/
+        shell: pwsh
+        run: ./scripts/sync.ps1 -Check
