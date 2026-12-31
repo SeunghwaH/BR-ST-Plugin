@@ -1,0 +1,7 @@
+# GitHub Linguist language settings: show repository as Markdown instead of Smalltalk (.st)
+*.md linguist-detectable=true
+*.st linguist-documentation
+scripts/* linguist-vendored
+
+# Keep shell scripts LF across platforms
+*.sh text eol=lf
