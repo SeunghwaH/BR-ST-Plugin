@@ -10,7 +10,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "B&R Automation ST",
+        "displayName": "B&R Automation Studio ST",
         "shortDescription": "B&R & PLCopen ST skillset",
         "longDescription": "IEC 61131-3 Structured Text (ST) coding, PLCopen-compliant B&R Function Block library design, Automation Studio modular architecture, and code review skills with B&R guideline precedence.",
         "developerName": "Seunghwa Hyun",

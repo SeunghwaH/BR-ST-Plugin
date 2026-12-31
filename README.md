@@ -8,13 +8,40 @@ Packaged for **Antigravity**, **Claude Code**, and **OpenAI Codex**.
 
 ```text
 BR-ST-Plugin/
+├── src/                      # Single Source of Truth (edit skills, rules, and logo here)
+│   ├── rules/AGENTS.md
+│   ├── assets/logo.png
+│   └── skills/
+├── scripts/
+│   ├── sync.ps1              # Windows PowerShell sync & verification script
+│   └── sync.sh               # macOS/Linux Bash sync & verification script
+├── .github/workflows/
+│   └── verify-sync.yml       # CI check ensuring all 3 targets stay in sync with src/
 ├── Antigravity/
-│   └── br-automation-st/    # plugin.json + rules/AGENTS.md + assets/logo.png + skills/
+│   └── br-automation-st/     # plugin.json + synced rules/AGENTS.md, assets/logo.png, skills/
 ├── Claude code/
-│   └── br-automation-st/    # .claude-plugin/plugin.json + CLAUDE.md + skills/
+│   └── br-automation-st/     # .claude-plugin/plugin.json + synced CLAUDE.md, skills/
 └── Codex/
-    └── br-automation-st/    # .codex-plugin/plugin.json + AGENTS.md + assets/logo.png + skills/
+    └── br-automation-st/     # .codex-plugin/plugin.json + synced AGENTS.md, assets/logo.png, skills/
 ```
+
+## Development & Sync Workflow
+
+Always edit shared skills, rules, or assets under `src/` (only tool-specific `plugin.json` and `README.md` files are edited directly in each distribution folder), then run the sync script to update all three targets:
+
+```powershell
+# Windows (PowerShell)
+.\scripts\sync.ps1
+.\scripts\sync.ps1 -Check
+```
+
+```bash
+# macOS / Linux
+./scripts/sync.sh
+./scripts/sync.sh --check
+```
+
+The `--check` / `-Check` mode verifies that `Antigravity/`, `Claude code/`, and `Codex/` match `src/` byte-for-byte with no stale files and share the same `version` across all three `plugin.json` manifests. GitHub Actions runs this check automatically on every push and pull request.
 
 ## Bundled Skills (Identical Across All 3 Tools)
 

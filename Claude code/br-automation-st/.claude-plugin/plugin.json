@@ -1,6 +1,6 @@
 {
   "name": "br-automation-st",
-  "displayName": "B&R Automation ST",
+  "displayName": "B&R Automation Studio ST",
   "version": "1.1.0",
   "description": "Structured Text (ST) programming, Function Block library design, Automation Studio modular architecture, and code review skillset based on B&R and PLCopen guidelines.",
   "author": {

@@ -1,0 +1,16 @@
+name: Verify Multi-Tool Sync
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Antigravity, Claude code, and Codex match src/
+        run: bash ./scripts/sync.sh --check
