@@ -27,23 +27,23 @@ ProjectRoot (contains Project.apj & Readme.md)
     │   ├── Libraries/
     │   │   ├── _AS/               // Standard B&R / PLCopen libraries (brsystem, MTBasics, MpBase, ...)
     │   │   └── Custom/            // Custom user/company libraries (IEC.lby, Types.typ, Constants.var, *.fun, *.st)
-    │   ├── Global.typ             // Global types — MUST sit ABOVE Global.var!
+    │   ├── Global.typ             // Global types
     │   ├── Global.var             // Global variables (keep minimal)
     │   └── Modules/
     │       └── Mold/
     │           ├── MoldIF.typ     // Global-visibility module interface types ("(global visibility)" in desc)
     │           ├── MoldIF.var     // Global-visibility module interface variable (gMold)
     │           └── Mold/          // IEC Program (IEC.prg)
-    │               ├── Main.st        // Clean _INIT, _CYCLIC, _EXIT orchestrator calling Act*.st
-    │               ├── Types.typ      // Task-local types (placed ABOVE Variables.var!)
+    │               ├── Types.typ      // Task-local types
     │               ├── Variables.var  // Task-local variables grouped with (**) + (*Section*)
+    │               ├── Main.st        // Clean _INIT, _CYCLIC, _EXIT orchestrator calling Act*.st
     │               ├── ActComm.st     // Action code for I/O or fieldbus copy/paste mapping
     │               ├── ActMoldAxis.st // Action code for module state machine & FB calls
     │               └── ActAlarm.st    // Action code for interlocks & alarm signaling
     └── mappView/
         └── mappViewLink.url       // Quick browser shortcut (or configure default Visualization ID)
 ```
-> **CRITICAL Ordering Rule**: Always place `.typ` **before** `.var` in Logical View at every scope (global, package, task) so GNU compiler 6.3 resolves enumeration sizes prior to variable declaration.
+> **Preferred File Order (New Programs Only)**: When creating a new program or module from scratch, prefer placing files in the clean order `.typ` → `.var` → `Main.st` → `Act*.st` for readability. However, file ordering in Logical View is not a functional requirement—when refactoring or adding code to an existing program, **do not treat a different file order as a problem or bug**; keep the existing layout as-is.
 
 ### B. Configuration & Physical View Modularity (Git Merge-Conflict Prevention)
 - **Physical View I/O Naming**: Name hardware I/O modules identically to the electrical schematic tag (`HV105`, `LV312`, or explicit hardware slot designators), avoiding ambiguous auto-generated suffixes (`AI4222a`, `DI4372c`).

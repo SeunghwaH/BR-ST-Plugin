@@ -6,7 +6,7 @@
 
 (*
 ==================================================================================
-1. MoldIF.typ (Placed ABOVE MoldIF.var — Description: "Mold interface types (global visibility)")
+1. MoldIF.typ (Description: "Mold interface types (global visibility)")
 ==================================================================================
 (**)
 (*Mold module public interface*)
@@ -55,7 +55,7 @@ VAR
 END_VAR
 
 ==================================================================================
-3. Mold/Types.typ (Placed ABOVE Variables.var) & Mold/Variables.var
+3. Mold/Types.typ & Mold/Variables.var
 ==================================================================================
 (**)
 (*Mold sequence state*)

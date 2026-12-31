@@ -16,7 +16,7 @@ Use this skill whenever reviewing, auditing, or refactoring ST code (`.st`, `Act
 
 - **Focused Scope**: Review in ~200–400 LOC logical units when auditing large programs.
 - **Constructive & Actionable**: Explain *why* each finding matters on a real PLC target (scan determinism, online download safety, multi-task preemption, maintainability) and provide drop-in compliant ST replacement code formatted in the user's preferred style.
-- **Pragmatic**: Prioritize runtime bugs and clear B&R / PLCopen guideline violations; avoid unnecessary churn on clear, working domain logic.
+- **Pragmatic**: Prioritize runtime bugs and clear B&R / PLCopen guideline violations; avoid unnecessary churn on clear, working domain logic. Do **not** flag Logical View file ordering (`.typ`, `.var`, `Main.st`, `Act*.st`) as an issue when reviewing, refactoring, or extending existing programs (prefer `.typ` → `.var` → `Main.st` → `Act*.st` only when scaffolding new programs).
 
 ---
 
@@ -33,7 +33,6 @@ Use this skill whenever reviewing, auditing, or refactoring ST code (`.st`, `Act
   - Implicit integer/float division (`RealVar := UintVar / 2;`) or signed/unsigned mix (`Warning 1281`/`1292`)? *(Use explicit casts `INT_TO_REAL(...)`, `TIME_TO_UINT(...)`.)*
   - Direct `REAL`/`LREAL` equality `=` or `<>` comparison? *(Use `ABS(A - B) < TOLERANCE`.)*
 - [ ] **Cycle-Time / Memory Fragmentation**: Any blocking `BusyWait` loops, blocking device opens, or cyclic `malloc`/`TMP_alloc` inside `_CYCLIC` or a cyclic FB?
-- [ ] **`.typ` / `.var` Ordering**: Is every `.typ` file placed **above** its corresponding `.var` file in Logical View?
 
 ### Tier 2 — PLCopen-to-B&R Precedence Overrides (High)
 Check for generic IEC 61131-3 / PLCopen patterns that conflict with B&R guidelines:
